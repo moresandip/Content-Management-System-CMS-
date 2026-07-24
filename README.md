@@ -19,6 +19,13 @@ A decoupled, production-ready headless CMS architecture for managing dynamic web
 
 ---
 
+## 🔗 Live Deployments (Vercel)
+
+- 🛡️ **Admin Dashboard**: [https://content-management-system-cms-nine.vercel.app/](https://content-management-system-cms-nine.vercel.app/)
+- 🌐 **Public Website**: `[https://your-public-frontend.vercel.app/](https://your-public-frontend.vercel.app/)` *(Please replace this with your actual public frontend Vercel URL)*
+
+---
+
 ## 🚀 Quick Start & Seed Credentials
 
 To access the Admin Dashboard out-of-the-box, use the following seeded credentials:
