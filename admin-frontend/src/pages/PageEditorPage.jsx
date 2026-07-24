@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { fetchPageById, createPage, updatePage, clearCurrentPage } from '../store/slices/pagesSlice';
+import { fetchPageById, createPage, updatePage, clearCurrentPage, clearPageMessages } from '../store/slices/pagesSlice';
 import Navbar from '../components/Navbar';
 import Sidebar from '../components/Sidebar';
 import HeaderBlockEditor from '../components/BlockEditors/HeaderBlockEditor';
@@ -47,6 +47,7 @@ const PageEditorPage = () => {
   const [activeTab, setActiveTab] = useState('builder'); // 'builder' or 'preview'
 
   useEffect(() => {
+    dispatch(clearPageMessages());
     if (!isNew && id) {
       dispatch(fetchPageById(id));
     } else {
@@ -143,9 +144,13 @@ const PageEditorPage = () => {
     };
 
     if (isNew) {
-      const res = await dispatch(createPage(payload));
-      if (createPage.fulfilled.match(res)) {
-        navigate(`/editor/${res.payload._id}`, { replace: true });
+      try {
+        const newPage = await dispatch(createPage(payload)).unwrap();
+        if (newPage && newPage._id) {
+          navigate(`/editor/${newPage._id}`, { replace: true });
+        }
+      } catch (err) {
+        // Redux slice automatically handles error states, but we catch here to prevent unhandled promise rejections.
       }
     } else {
       dispatch(updatePage({ id, pageData: payload }));
