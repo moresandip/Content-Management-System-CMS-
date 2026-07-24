@@ -12,7 +12,7 @@ const ParagraphBlockEditor = ({ data, onChange }) => {
         className="w-full px-3 py-2 rounded-lg glass-input text-sm resize-y"
       />
       <p className="text-[11px] text-slate-500">
-        💡 Tip: Wrap math symbols inside single dollar signs like <code className="text-emerald-400 font-mono">$EF_{grid}$</code> for inline formula rendering.
+        💡 Tip: Wrap math symbols inside single dollar signs like <code className="text-emerald-400 font-mono">{'$EF_{grid}$'}</code> for inline formula rendering.
       </p>
     </div>
   );
